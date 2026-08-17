@@ -1,0 +1,24 @@
+{
+  "name": "sqe-automation-ts",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx cucumber-js",
+    "test:smoke": "npx cucumber-js --tags @smoke",
+    "Mac-open:report": "open reports/cucumber-report.html",
+    "test:tagApi": "npx cucumber-js --tags @RegressionPCrud",
+    "test:tag": "npx cucumber-js --tags @Regression"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@cucumber/cucumber": "^10.9.0",
+    "@playwright/test": "^1.58.2",
+    "@types/cucumber": "^7.0.3",
+    "@types/node": "^20.19.33",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
