@@ -1,4 +1,4 @@
-# SQE UI Automation Framework
+# Mrctrdgtl UI Automation Framework
 
 This is a UI test automation project built with Playwright, CucumberJS, and TypeScript. It validates the SauceDemo login, product, cart, and checkout journeys through Gherkin/BDD scenarios.
 
