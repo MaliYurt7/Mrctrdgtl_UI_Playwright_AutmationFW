@@ -35,6 +35,28 @@ When("user should navigate to the {string} page", async function (pages) {
   }
 });
 
+  When("users adds the highest priced product to the cart", async function () {
+    
+const products = await productsPage.getProductsLists.all();
+let highestPrice = 0;
+let highestPricedProduct: any;
+
+for (const product of products) {
+  const priceText = await product.locator(".inventory_item_price").textContent();
+  const price = parseFloat(priceText?.replace("$", "") || "0");
+
+  if (price > highestPrice) {
+    highestPrice = price;
+    highestPricedProduct = product;
+  }
+}
+
+if (highestPricedProduct) {
+  await highestPricedProduct.getByRole("button", { name: "Add to cart" }).click();
+} 
+
+  });
+
 When("user should see the different product pictures", async function () {
   const productPictures = await productsPage.getPictureLinkLocator.count();
   expect(productPictures).toBe(1);

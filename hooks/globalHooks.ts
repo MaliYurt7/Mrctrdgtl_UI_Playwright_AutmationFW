@@ -1,18 +1,5 @@
-import {
-  Before,
-  After,
-  setWorldConstructor,
-  setDefaultTimeout,
-  Status,
-} from "@cucumber/cucumber";
-import {
-  Browser,
-  BrowserContext,
-  chromium,
-  firefox,
-  Page,
-  webkit,
-} from "@playwright/test";
+import { Before, After, setWorldConstructor, setDefaultTimeout, Status } from "@cucumber/cucumber";
+import { Browser, BrowserContext, chromium, firefox, Page, webkit } from "@playwright/test";
 import fs from "fs";
 import path from "path";
 import { initElements } from "../globalPagesSetup";
@@ -49,26 +36,16 @@ After(async function (this: CustomWorld, scenario) {
  * @param page - The Playwright Page object
  * @param scenarioName - The name of the scenario
  */
-async function takeScreenshot(
-  page: Page | undefined,
-  scenarioName: string,
-): Promise<void> {
+async function takeScreenshot(page: Page | undefined, scenarioName: string): Promise<void> {
   if (!page) {
     console.warn("Page object not available, skipping screenshot");
     return;
   }
 
-  const screenshotsDir: string = path.join(
-    process.cwd(),
-    "reports",
-    "screenshots",
-  );
+  const screenshotsDir: string = path.join(process.cwd(), "reports", "screenshots");
   fs.mkdirSync(screenshotsDir, { recursive: true });
 
-  const currentDateTime: string = new Date()
-    .toISOString()
-    .replace(/[:T.]/g, "_")
-    .slice(0, -5);
+  const currentDateTime: string = new Date().toISOString().replace(/[:T.]/g, "_").slice(0, -5);
   const fileName: string = `${scenarioName.replace(/\s+/g, "_")}_${currentDateTime}.png`;
   const filePath: string = path.join(screenshotsDir, fileName);
 
@@ -90,20 +67,11 @@ class CustomWorld {
     const launchOptions = {
       headless: HEADLESS_MODE,
       slowMo: SLOW_MOTION_DELAY,
-      args:
-        MAXIMIZED_WINDOW && BROWSER_TYPE.toLowerCase() === "chrome"
-          ? ["--start-maximized"]
-          : [],
+      args: MAXIMIZED_WINDOW && BROWSER_TYPE.toLowerCase() === "chrome" ? ["--start-maximized"] : [],
     };
 
     const browserType: string = BROWSER_TYPE.toLowerCase();
-    return await (
-      browserType === "firefox"
-        ? firefox
-        : browserType === "webkit" || browserType === "safari"
-          ? webkit
-          : chromium
-    ).launch(launchOptions);
+    return await (browserType === "firefox" ? firefox : browserType === "webkit" || browserType === "safari" ? webkit : chromium).launch(launchOptions);
   }
 
   /**
@@ -111,9 +79,7 @@ class CustomWorld {
    */
   async init(): Promise<void> {
     this.browser = await this.initializeBrowser();
-    this.context = await this.browser.newContext(
-      MAXIMIZED_WINDOW ? { viewport: null } : {},
-    );
+    this.context = await this.browser.newContext(MAXIMIZED_WINDOW ? { viewport: null } : {});
     this.page = await this.context.newPage();
 
     if (MAXIMIZED_WINDOW) {
@@ -132,14 +98,7 @@ class CustomWorld {
    * Closes the browser and page
    */
   async close(): Promise<void> {
-    await Promise.all([
-      this.page
-        ?.close()
-        .catch((err) => console.warn("Error closing page:", err)),
-      this.browser
-        ?.close()
-        .catch((err) => console.warn("Error closing browser:", err)),
-    ]);
+    await Promise.all([this.page?.close().catch((err) => console.warn("Error closing page:", err)), this.browser?.close().catch((err) => console.warn("Error closing browser:", err))]);
   }
 }
 

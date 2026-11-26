@@ -1,4 +1,4 @@
-@LoginPage @Regression
+@LoginPage @Regression @smoke
 Feature: SauceDemo login validation
 
     Background:

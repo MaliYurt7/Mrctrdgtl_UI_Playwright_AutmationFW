@@ -6,8 +6,7 @@
     "test": "npx cucumber-js",
     "test:smoke": "npx cucumber-js --tags @smoke",
     "Mac-open:report": "open reports/cucumber-report.html",
-    "test:tagApi": "npx cucumber-js --tags @RegressionPCrud",
-    "test:tag": "npx cucumber-js --tags @Regression"
+    "test:Regression": "npx cucumber-js --tags @Regression"
   },
   "keywords": [],
   "author": "",
